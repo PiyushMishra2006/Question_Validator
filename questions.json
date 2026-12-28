@@ -1,0 +1,61 @@
+[
+  {
+    "subject": "Mathematics",
+    "year": 2025,
+    "marks": 10,
+    "text": "Explain matrix multiplication with an example."
+  },
+  {
+    "subject": "Computer Science",
+    "year": 2024,
+    "marks": 5,
+    "text": "What is an operating system?"
+  },
+  {
+    "subject": "Physics",
+    "year": 2025,
+    "text": "Explain Newton's second law of motion."
+  },
+  {
+    "subject": "Chemistry",
+    "year": 2023,
+    "marks": 10,
+    "text": "Explain the periodic table."
+  },
+  {
+    "subject": "Computer Science",
+    "year": 2025,
+    "marks": 15,
+    "text": "Explain the concept of object-oriented programming."
+  },
+  {
+    "subject": "Mathematics",
+    "year": "2024",
+    "marks": 5,
+    "text": "Define a determinant."
+  },
+  {
+    "subject": "English",
+    "year": 2024,
+    "marks": 5,
+    "text": "Explain the importance of communication."
+  },
+  {
+    "subject": "Physics",
+    "year": 2025,
+    "marks": 10,
+    "text": "State and explain the laws of thermodynamics."
+  },
+  {
+    "subject": "Chemistry",
+    "year": 2024,
+    "marks": 5,
+    "text": ""
+  },
+  {
+    "subject": "Computer Science",
+    "year": 2023,
+    "marks": 10,
+    "text": "What is database normalization?"
+  }
+]
