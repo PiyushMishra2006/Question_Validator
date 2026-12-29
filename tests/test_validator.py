@@ -1,6 +1,6 @@
 import unittest
 import json
-from main import validate_question,load_questions
+from main import validate_question,load_questions,Question,ValidationError
 
 class TestValidator(unittest.TestCase):
     def test_valid_question(self):
@@ -58,4 +58,19 @@ class TestValidator(unittest.TestCase):
 
     def test_invalid_json(self):
         with self.assertRaises(json.JSONDecodeError):
-            load_questions("invalid.json")    
+            load_questions("invalid.json")  
+
+    def test_valid_dictionary(self):
+        data = {
+            "subject": "Physics",
+            "year": 2025,
+            "marks": 10,
+            "text": "Explain Newton's Laws"
+        }
+        question = Question.from_dict(data)
+        self.assertIsInstance(question,Question)
+
+    def test_invalid_dictionary(self):
+        data = {"Hello":"Hi"}
+        with self.assertRaises(ValidationError):
+            question = Question.from_dict(data)
