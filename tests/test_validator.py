@@ -1,17 +1,9 @@
 import unittest
 import json
-from main import validate_question,load_questions,Question,ValidationError
+from main import load_questions,Question
+from pydantic import ValidationError
 
 class TestValidator(unittest.TestCase):
-    def test_valid_question(self):
-        question = {
-            "subject": "Physics",
-            "year": 2025,
-            "marks": 10,
-            "text": "Explain Newton's Laws"
-        }
-        errors = validate_question(question)
-        self.assertEqual(errors,[])
 
     def test_missing_field(self):
         question = {
@@ -19,10 +11,12 @@ class TestValidator(unittest.TestCase):
                 "year": 2025,
                 "text": "Explain Newton's Laws"
             }
-        errors = validate_question(question)
-        error = "Missing Required Field: marks"
-        self.assertIn(error,errors)
+        with self.assertRaises(ValidationError) as e:
+            Question.model_validate(question)
+        errors = e.exception.errors()
+        self.assertIn("marks",errors[0]["loc"])
 
+        
     def test_invalid_data_types(self):
         question = {
             "subject": "Physics",
@@ -30,27 +24,29 @@ class TestValidator(unittest.TestCase):
             "marks": 10,
             "text": "Explain Newton's Laws"
         }  
-        errors = validate_question(question)
-        error = "year must be int"
-        self.assertIn(error,errors)
+        with self.assertRaises(ValidationError) as e:
+            Question.model_validate(question)
+        errors = e.exception.errors()
+        self.assertIn("year",errors[0]["loc"])
 
     def test_empty_text(self):
         question = {
                 "subject": "Physics",
-                "year": "2025",
+                "year": 2025,
                 "marks": 10,
                 "text": ""
         }
-        errors = validate_question(question)
-        error = "text must not be empty"
-        self.assertIn(error,errors)
+        with self.assertRaises(ValidationError) as e:
+            Question.model_validate(question)
+        errors = e.exception.errors()
+        self.assertIn("text",errors[0]["loc"])
 
     def test_non_dict_obj(self):
-        pass
-        # question = "Explain Newton's Law"# 
-        # errors = validate_question(question)
-        # error = "Question must be a JSON object"
-        # self.assertIn(error,errors)
+        question = "Explain Newton's Law"
+        with self.assertRaises(ValidationError) as e:
+            Question.model_validate(question)
+        errors = e.exception.errors()
+        self.assertEqual(errors[0]["type"], "model_type")
 
     def test_file_not_found(self):
         with self.assertRaises(FileNotFoundError):
@@ -60,17 +56,33 @@ class TestValidator(unittest.TestCase):
         with self.assertRaises(json.JSONDecodeError):
             load_questions("invalid.json")  
 
-    def test_valid_dictionary(self):
+    def test_valid_question(self):
         data = {
             "subject": "Physics",
             "year": 2025,
             "marks": 10,
             "text": "Explain Newton's Laws"
         }
-        question = Question.from_dict(data)
+        question = Question.model_validate(data)
         self.assertIsInstance(question,Question)
 
     def test_invalid_dictionary(self):
         data = {"Hello":"Hi"}
+        with self.assertRaises(ValidationError) as e:
+            Question.model_validate(data)
+        errors = e.exception.errors()
+        missing_fields = [error["loc"][0] for error in errors]
+        self.assertCountEqual(
+            missing_fields,
+            ["subject", "year", "marks", "text"]
+        )
+
+    def test_year_string_rejected(self):
+        question = {
+            "subject": "Python",
+            "year": "2024",
+            "marks": 10,
+            "text": "Explain Multilevel Inheritance"
+        }
         with self.assertRaises(ValidationError):
-            question = Question.from_dict(data)
+            Question.model_validate(question)
