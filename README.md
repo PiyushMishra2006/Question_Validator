@@ -1,15 +1,16 @@
 # QuestionValidator
 
-A beginner-friendly Python project that validates exam questions stored in a JSON file. It checks required fields, verifies data types, detects empty question text, and reports validation errors.
+A beginner-friendly Python project that validates exam questions stored in a JSON file using Pydantic. It enforces required fields, validates data types strictly, detects empty question text, and reports structured validation errors.
 
 ## ✨ Features
 
 - 📂 Loads questions from a JSON file.
-- ✅ Checks whether all required fields are present.
-- 🔍 Validates field data types.
+- ✅ Validates required fields using a Pydantic model.
+- 🔍 Enforces strict data types without automatic type conversion.
 - 📝 Detects empty or whitespace-only question text.
 - ⚠️ Handles missing files and malformed JSON.
 - 📊 Reports valid and invalid question counts.
+- 📋 Displays field-specific validation errors.
 - 🧪 Includes unit tests using Python's built-in `unittest` framework.
 
 ## 📁 Project Structure
@@ -33,6 +34,7 @@ QuestionValidator/
 
 - Python
 - [uv](https://docs.astral.sh/uv/)
+- Pydantic
 
 ## 🚀 Setup
 
@@ -53,6 +55,8 @@ cd QuestionValidator
 ```bash
 uv sync
 ```
+
+This installs the project dependencies, including Pydantic, using the dependency information in `pyproject.toml` and `uv.lock`.
 
 ## ▶️ Run the Project
 
@@ -75,7 +79,7 @@ uv run python -m unittest discover -s tests -v
 Each question must contain the following fields:
 
 | Field | Expected Type |
-|---|---|
+| --- | --- |
 | `subject` | String (`str`) |
 | `year` | Integer (`int`) |
 | `marks` | Integer (`int`) |
@@ -85,26 +89,34 @@ Each question must contain the following fields:
 
 - All required fields must be present.
 - Each field must have the correct data type.
-- Question text must not be empty.
-- Question text must not contain only whitespace characters.
+- Strict validation prevents automatic type conversion (for example, `"2024"` is rejected when an integer is expected).
+- Question text is stripped of leading and trailing whitespace.
+- Question text must not be empty or contain only whitespace characters.
+- Invalid questions generate structured, field-specific validation errors through Pydantic.
 
 ## 💡 Concepts Demonstrated
 
-This project demonstrates fundamental Python programming concepts:
+This project demonstrates fundamental Python programming and validation concepts:
 
-- Python functions and dictionaries.
+- Python functions, dictionaries, and data structures.
 - JSON parsing and file handling.
-- Type checking and data validation.
+- Object-oriented programming.
+- Python dataclasses and custom exceptions (earlier implementation).
+- Pydantic models and schema-based validation.
+- Strict type checking and field constraints.
 - Exception handling.
+- Structured validation error handling.
 - Unit testing with `unittest`.
 - Python project and environment management with `uv`.
+- Git branching and collaborative development workflow.
 
 ## 🔮 Future Improvements
 
-- Add support for more validation rules.
+- Add support for more advanced validation rules.
 - Generate detailed validation reports.
 - Support multiple input files.
-- Introduce schema-based validation.
+- Export validation results to JSON or CSV.
+- Add command-line arguments for custom input files.
 
 ## 👨‍💻 Author
 
