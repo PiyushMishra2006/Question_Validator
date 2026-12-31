@@ -1,17 +1,20 @@
 # QuestionValidator
 
-A beginner-friendly Python project that validates exam questions stored in a JSON file using Pydantic. It enforces required fields, validates data types strictly, detects empty question text, and reports structured validation errors.
+A beginner-friendly Python project that validates exam questions stored in a JSON file using Pydantic. It enforces required fields, validates data types strictly, detects empty question text, supports command-line filtering, and reports structured validation errors.
 
 ## ✨ Features
 
-- 📂 Loads questions from a JSON file.
+- 📂 Loads questions from a user-specified JSON file.
 - ✅ Validates required fields using a Pydantic model.
 - 🔍 Enforces strict data types without automatic type conversion.
 - 📝 Detects empty or whitespace-only question text.
-- ⚠️ Handles missing files and malformed JSON.
+- ⚠️ Handles missing files and malformed JSON with clear error messages.
 - 📊 Reports valid and invalid question counts.
 - 📋 Displays field-specific validation errors.
+- 🔎 Filters questions by subject and year.
+- 🔗 Supports combining multiple command-line filters.
 - 🧪 Includes unit tests using Python's built-in `unittest` framework.
+- 🧩 Includes experimental scripts for practising Python concepts independently.
 
 ## 📁 Project Structure
 
@@ -20,6 +23,9 @@ QuestionValidator/
 │
 ├── main.py
 ├── questions.json
+│
+├── experiments/
+│   └── cli_test.py
 │
 ├── tests/
 │   └── test_validator.py
@@ -41,7 +47,7 @@ QuestionValidator/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/PiyushMishra2006/Question_Validator
+git clone https://github.com/PiyushMishra2006/Question_Validator.git QuestionValidator
 ```
 
 ### 2. Navigate to the Project Directory
@@ -63,8 +69,55 @@ This installs the project dependencies, including Pydantic, using the dependency
 Execute the following command:
 
 ```bash
-uv run main.py
+uv run main.py questions.json
 ```
+
+Replace `questions.json` with the path to your desired JSON file.
+
+### Command-Line Arguments
+
+The project uses Python's `argparse` module to support command-line arguments.
+
+| Argument | Description | Required |
+| --- | --- | --- |
+| `file` | Path to the JSON input file | Yes |
+| `--subject` | Filter questions by subject | No |
+| `--year` | Filter questions by year | No |
+| `--help` | Display command usage and available options | No |
+
+### Examples
+
+**1. Validate all questions**
+
+```bash
+uv run main.py questions.json
+```
+
+**2. Filter by subject**
+
+```bash
+uv run main.py questions.json --subject NLP
+```
+
+**3. Filter by year**
+
+```bash
+uv run main.py questions.json --year 2025
+```
+
+**4. Filter by both subject and year**
+
+```bash
+uv run main.py questions.json --subject NLP --year 2025
+```
+
+**5. Display command-line help**
+
+```bash
+uv run main.py --help
+```
+
+The subject and year filters are optional and can be used independently or together. When both are provided, questions must satisfy both conditions.
 
 ## 🧪 Run Tests
 
@@ -73,6 +126,18 @@ Run the unit tests using Python's built-in `unittest` framework:
 ```bash
 uv run python -m unittest discover -s tests -v
 ```
+
+The test suite covers:
+
+- Valid question validation.
+- Missing required fields.
+- Invalid data types.
+- Empty question text.
+- Non-dictionary input.
+- Missing JSON files.
+- Malformed JSON.
+- Filtering questions by subject.
+- Filtering questions by subject and year.
 
 ## 📋 Validation Rules
 
@@ -94,6 +159,32 @@ Each question must contain the following fields:
 - Question text must not be empty or contain only whitespace characters.
 - Invalid questions generate structured, field-specific validation errors through Pydantic.
 
+## 🔎 Filtering Logic
+
+The `filter_questions()` function supports filtering validated question objects using optional criteria.
+
+- **Subject filtering:** Returns questions matching the specified subject.
+- **Year filtering:** Returns questions matching the specified year.
+- **Combined filtering:** Returns questions satisfying both conditions.
+- **No filters:** Returns all valid questions.
+
+## ⚠️ Error Handling
+
+The application handles common input-related errors:
+
+- `FileNotFoundError`: Displays a clear message when the specified file does not exist.
+- `JSONDecodeError`: Reports the line and column where malformed JSON was detected.
+
+Both errors result in a non-zero exit status (`1`), making the CLI easier to use in automated workflows.
+
+## 🧩 Experiments
+
+The `experiments/` directory contains standalone scripts used to practise Python concepts without modifying the main application.
+
+- `cli_test.py`: A separate experiment for understanding command-line argument handling using `argparse`.
+
+These scripts are kept separate from the main application and its unit tests.
+
 ## 💡 Concepts Demonstrated
 
 This project demonstrates fundamental Python programming and validation concepts:
@@ -101,14 +192,15 @@ This project demonstrates fundamental Python programming and validation concepts
 - Python functions, dictionaries, and data structures.
 - JSON parsing and file handling.
 - Object-oriented programming.
-- Python dataclasses and custom exceptions (earlier implementation).
 - Pydantic models and schema-based validation.
 - Strict type checking and field constraints.
-- Exception handling.
-- Structured validation error handling.
+- Exception handling and exception propagation.
+- Separation of concerns.
+- Command-line interface development using `argparse`.
+- List comprehensions and filtering.
 - Unit testing with `unittest`.
 - Python project and environment management with `uv`.
-- Git branching and collaborative development workflow.
+- Git and GitHub version control.
 
 ## 🔮 Future Improvements
 
@@ -116,7 +208,7 @@ This project demonstrates fundamental Python programming and validation concepts
 - Generate detailed validation reports.
 - Support multiple input files.
 - Export validation results to JSON or CSV.
-- Add command-line arguments for custom input files.
+- Add more comprehensive filtering options.
 
 ## 👨‍💻 Author
 
