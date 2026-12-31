@@ -1,6 +1,6 @@
 import unittest
 import json
-from main import load_questions,Question
+from main import load_questions,Question,filter_questions
 from pydantic import ValidationError
 
 class TestValidator(unittest.TestCase):
@@ -86,3 +86,26 @@ class TestValidator(unittest.TestCase):
         }
         with self.assertRaises(ValidationError):
             Question.model_validate(question)
+
+    def test_filter_by_subject(self):
+        questions = [
+        Question(subject="Physics", year=2025, marks=10, text="Newton's Laws"),
+        Question(subject="NLP", year=2025, marks=5, text="Explain Tokenization"),
+        Question(subject="Physics", year=2024, marks=10, text="Explain Motion")
+        ]
+
+        result = filter_questions(questions, subject="Physics")
+
+        self.assertEqual(len(result), 2)
+        self.assertTrue(all(q.subject == "Physics" for q in result))
+
+    def test_filter_by_both(self):
+        questions = [
+            Question(subject="Physics", year=2025, marks=10, text="Newton's Laws"),
+            Question(subject="NLP", year=2025, marks=5, text="Explain Tokenization"),
+            Question(subject="Physics", year=2024, marks=10, text="Explain Motion")
+        ]
+        result = filter_questions(questions,subject="Physics",year=2025)
+        self.assertEqual(len(result),1)
+        self.assertTrue(all(q.subject == "Physics" and q.year == 2025 for q in result))
+        
