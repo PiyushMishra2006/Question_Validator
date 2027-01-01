@@ -10,10 +10,11 @@ A beginner-friendly Python project that validates exam questions stored in a JSO
 - 📝 Detects empty or whitespace-only question text.
 - ⚠️ Handles missing files and malformed JSON with clear error messages.
 - 📊 Reports valid and invalid question counts.
-- 📋 Displays field-specific validation errors.
+- 📋 Displays field-specific validation errors with original question indices.
 - 🔎 Filters questions by subject and year.
 - 🔗 Supports combining multiple command-line filters.
-- 🧪 Includes unit tests using Python's built-in `unittest` framework.
+- 🧪 Includes automated tests using pytest.
+- 📁 Separates models, data loading, validation, and CLI logic into dedicated modules.
 - 🧩 Includes experimental scripts for practising Python concepts independently.
 
 ## 📁 Project Structure
@@ -22,6 +23,8 @@ A beginner-friendly Python project that validates exam questions stored in a JSO
 QuestionValidator/
 │
 ├── main.py
+├── models.py
+├── loader.py
 ├── questions.json
 │
 ├── experiments/
@@ -36,11 +39,20 @@ QuestionValidator/
 └── README.md
 ```
 
+### Module Responsibilities
+
+- **main.py:** Handles command-line arguments, coordinates application functions, displays validation errors, and generates the summary.
+- **models.py:** Defines the Pydantic `Question` model and its validation constraints.
+- **loader.py:** Handles JSON loading, question validation, and filtering.
+- **tests/test_validator.py:** Contains automated pytest test cases.
+- **experiments/:** Contains independent Python experiments.
+
 ## 🛠️ Requirements
 
-- Python
+- Python 3.14+
 - [uv](https://docs.astral.sh/uv/)
 - Pydantic
+- pytest
 
 ## 🚀 Setup
 
@@ -62,7 +74,7 @@ cd QuestionValidator
 uv sync
 ```
 
-This installs the project dependencies, including Pydantic, using the dependency information in `pyproject.toml` and `uv.lock`.
+This installs the project dependencies, including Pydantic and the development dependency pytest, using the dependency information in `pyproject.toml` and `uv.lock`.
 
 ## ▶️ Run the Project
 
@@ -121,23 +133,27 @@ The subject and year filters are optional and can be used independently or toget
 
 ## 🧪 Run Tests
 
-Run the unit tests using Python's built-in `unittest` framework:
+Run the automated test suite using pytest:
 
 ```bash
-uv run python -m unittest discover -s tests -v
+uv run python -m pytest -v
 ```
 
-The test suite covers:
+The test suite currently contains 13 tests covering:
 
 - Valid question validation.
 - Missing required fields.
 - Invalid data types.
 - Empty question text.
 - Non-dictionary input.
-- Missing JSON files.
-- Malformed JSON.
+- Missing JSON files using pytest's `tmp_path` fixture.
+- Malformed JSON using pytest's `tmp_path` fixture.
+- Invalid dictionaries with multiple missing fields.
+- Rejection of string values where integers are expected.
 - Filtering questions by subject.
 - Filtering questions by subject and year.
+- Validation of multiple valid questions.
+- Validation of mixed valid and invalid questions, including original question indices.
 
 ## 📋 Validation Rules
 
@@ -158,6 +174,7 @@ Each question must contain the following fields:
 - Question text is stripped of leading and trailing whitespace.
 - Question text must not be empty or contain only whitespace characters.
 - Invalid questions generate structured, field-specific validation errors through Pydantic.
+- Invalid question reports retain the original question indices.
 
 ## 🔎 Filtering Logic
 
@@ -183,7 +200,7 @@ The `experiments/` directory contains standalone scripts used to practise Python
 
 - `cli_test.py`: A separate experiment for understanding command-line argument handling using `argparse`.
 
-These scripts are kept separate from the main application and its unit tests.
+These scripts are kept separate from the main application and its automated tests.
 
 ## 💡 Concepts Demonstrated
 
@@ -195,10 +212,11 @@ This project demonstrates fundamental Python programming and validation concepts
 - Pydantic models and schema-based validation.
 - Strict type checking and field constraints.
 - Exception handling and exception propagation.
-- Separation of concerns.
+- Separation of concerns and modular programming.
 - Command-line interface development using `argparse`.
 - List comprehensions and filtering.
-- Unit testing with `unittest`.
+- Automated testing with pytest.
+- Pytest fixtures and temporary file handling.
 - Python project and environment management with `uv`.
 - Git and GitHub version control.
 
