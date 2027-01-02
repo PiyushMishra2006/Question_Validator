@@ -15,6 +15,7 @@ A beginner-friendly Python project that validates exam questions stored in a JSO
 - 🔗 Supports combining multiple command-line filters.
 - 🧪 Includes automated tests using pytest.
 - 📁 Separates models, data loading, validation, and CLI logic into dedicated modules.
+- 🛠️ Uses Ruff for Python linting and code formatting.
 - 🧩 Includes experimental scripts for practising Python concepts independently.
 
 ## 📁 Project Structure
@@ -43,7 +44,7 @@ QuestionValidator/
 
 - **main.py:** Handles command-line arguments, coordinates application functions, displays validation errors, and generates the summary.
 - **models.py:** Defines the Pydantic `Question` model and its validation constraints.
-- **loader.py:** Handles JSON loading, question validation, and filtering.
+- **loader.py:** Handles JSON loading, top-level structure validation, question validation, and filtering.
 - **tests/test_validator.py:** Contains automated pytest test cases.
 - **experiments/:** Contains independent Python experiments.
 
@@ -53,6 +54,7 @@ QuestionValidator/
 - [uv](https://docs.astral.sh/uv/)
 - Pydantic
 - pytest
+- Ruff
 
 ## 🚀 Setup
 
@@ -74,7 +76,7 @@ cd QuestionValidator
 uv sync
 ```
 
-This installs the project dependencies, including Pydantic and the development dependency pytest, using the dependency information in `pyproject.toml` and `uv.lock`.
+This installs the project dependencies, including Pydantic and the development dependencies pytest and Ruff, using the dependency information in `pyproject.toml` and `uv.lock`.
 
 ## ▶️ Run the Project
 
@@ -139,7 +141,7 @@ Run the automated test suite using pytest:
 uv run python -m pytest -v
 ```
 
-The test suite currently contains 13 tests covering:
+The test suite currently contains **16 tests** covering:
 
 - Valid question validation.
 - Missing required fields.
@@ -148,12 +150,42 @@ The test suite currently contains 13 tests covering:
 - Non-dictionary input.
 - Missing JSON files using pytest's `tmp_path` fixture.
 - Malformed JSON using pytest's `tmp_path` fixture.
+- JSON containing a non-list top-level structure.
+- JSON lists containing non-dictionary elements.
 - Invalid dictionaries with multiple missing fields.
 - Rejection of string values where integers are expected.
 - Filtering questions by subject.
 - Filtering questions by subject and year.
 - Validation of multiple valid questions.
 - Validation of mixed valid and invalid questions, including original question indices.
+
+## 🛠️ Code Quality
+
+This project uses Ruff for linting and formatting Python code.
+
+### Check Code Quality
+
+```bash
+uv run ruff check .
+```
+
+### Automatically Fix Supported Linting Issues
+
+```bash
+uv run ruff check . --fix
+```
+
+### Format Python Files
+
+```bash
+uv run ruff format .
+```
+
+### Verify Formatting
+
+```bash
+uv run ruff format --check .
+```
 
 ## 📋 Validation Rules
 
@@ -168,6 +200,7 @@ Each question must contain the following fields:
 
 ### Additional Validation
 
+- The top-level JSON structure must be a list.
 - All required fields must be present.
 - Each field must have the correct data type.
 - Strict validation prevents automatic type conversion (for example, `"2024"` is rejected when an integer is expected).
@@ -175,6 +208,7 @@ Each question must contain the following fields:
 - Question text must not be empty or contain only whitespace characters.
 - Invalid questions generate structured, field-specific validation errors through Pydantic.
 - Invalid question reports retain the original question indices.
+- Non-dictionary elements within the question list are handled by Pydantic validation.
 
 ## 🔎 Filtering Logic
 
@@ -191,8 +225,9 @@ The application handles common input-related errors:
 
 - `FileNotFoundError`: Displays a clear message when the specified file does not exist.
 - `JSONDecodeError`: Reports the line and column where malformed JSON was detected.
+- `ValueError`: Raised when the JSON document does not contain a list at the top level.
 
-Both errors result in a non-zero exit status (`1`), making the CLI easier to use in automated workflows.
+Handled file and JSON parsing errors result in a non-zero exit status (`1`), making the CLI easier to use in automated workflows.
 
 ## 🧩 Experiments
 
@@ -217,6 +252,7 @@ This project demonstrates fundamental Python programming and validation concepts
 - List comprehensions and filtering.
 - Automated testing with pytest.
 - Pytest fixtures and temporary file handling.
+- Python linting and formatting with Ruff.
 - Python project and environment management with `uv`.
 - Git and GitHub version control.
 

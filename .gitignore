@@ -1,6 +1,10 @@
 # Python cache files
 __pycache__/
 *.py[cod]
+.ruff_cache/
+
+# Pytest
+.pytest_cache
 
 #Virtual Environment
 .venv/
